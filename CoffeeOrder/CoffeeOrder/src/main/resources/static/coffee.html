@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Coffee</h1>
+    <form id="coffeeForm">
+        Customer Name:<input id="cusname" >
+        Coffee Type:<input id="coffeeType" >
+        <button type="submit">Order</button>
+    </form>
+
+    <h2>Orders</h2>
+
+
+    <ul id="orderList"></ul>
+
+    <script>
+
+        const form = document.getElementById("coffeeForm");
+        const list = document.getElementById("orderList");
+
+        fetch("/coffee")
+            .then(res => res.json())
+            .then(data => data.forEach(order => addOrder(order)));
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            const CusName=document.getElementById("cusname").value;
+            const type = document.getElementById("coffeeType").value;
+            fetch("/coffee/"+type, {
+                method: "POST"
+            })
+                .then(res => res.text())
+                .then(type => addOrder(type));
+            form.reset();
+        });
+
+        function addOrder(order) {
+            const li = document.createElement("li");
+            li.textContent = order;
+            list.appendChild(li);
+        }
+
+    </script>
+
+</body>
+</html>
